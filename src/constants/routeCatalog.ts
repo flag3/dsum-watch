@@ -66,7 +66,7 @@ const ROUTE_CATALOG = [
 
 export type RouteId = (typeof ROUTE_CATALOG)[number][0];
 
-export const ROUTE_ORDER: readonly RouteId[] = ROUTE_CATALOG.map(([id]) => id);
+export const ROUTE_ORDER: ReadonlyArray<RouteId> = ROUTE_CATALOG.map(([id]) => id);
 
 export const JAPANESE_ROUTE_NAMES_BY_ID = Object.fromEntries(
   ROUTE_CATALOG.map(([id, japaneseName]) => [id, japaneseName]),

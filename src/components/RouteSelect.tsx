@@ -45,7 +45,9 @@ export function RouteSelect({ language, routeId, onRouteChange }: RouteSelectPro
         }}
         selected={routeItems.find((item) => item.id === routeId)}
         onSelectedChange={(item: { id?: string | number } | undefined) => {
-          if (typeof item?.id === "string") onRouteChange(item.id);
+          if (typeof item?.id === "string") {
+            onRouteChange(item.id);
+          }
         }}
         items={filteredRouteItems}
         filterValue={routeFilter}
@@ -66,7 +68,9 @@ export function RouteSelect({ language, routeId, onRouteChange }: RouteSelectPro
             // Primer also focuses the input through its focus trap; block the keyboard until requested.
             readOnly: !searchActivated,
             onFocus: (event) => {
-              if (event.currentTarget.readOnly) routeTitleRef.current?.focus();
+              if (event.currentTarget.readOnly) {
+                routeTitleRef.current?.focus();
+              }
             },
             onClick: (event) => {
               event.currentTarget.readOnly = false;

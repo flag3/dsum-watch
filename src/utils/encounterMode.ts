@@ -7,7 +7,11 @@ export function resolveEncounterMode(
     hasWaterEncounters,
   }: { readonly hasGroundEncounters: boolean; readonly hasWaterEncounters: boolean },
 ): EncounterMode {
-  if (!hasWaterEncounters) return "ground";
-  if (!hasGroundEncounters) return "water";
+  if (!hasWaterEncounters) {
+    return "ground";
+  }
+  if (!hasGroundEncounters) {
+    return "water";
+  }
   return preferredMode;
 }

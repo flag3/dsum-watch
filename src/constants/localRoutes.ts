@@ -24,7 +24,7 @@ function buildRoute(routeId: RouteId): RouteData {
   };
 }
 
-export const ROUTES: readonly RouteData[] = ROUTE_ORDER.map(buildRoute);
+export const ROUTES: ReadonlyArray<RouteData> = ROUTE_ORDER.map(buildRoute);
 
 const ROUTES_BY_ID = new Map(ROUTES.map((route) => [route.id, route]));
 

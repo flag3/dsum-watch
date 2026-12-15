@@ -67,8 +67,10 @@ it("starts touch browsing at the title and keeps search focus for mouse and keyb
       expect(props.textInputProps?.readOnly).toBe(true);
       const titleFocus = vi.fn();
       const titleRef = props.overlayProps!.initialFocusRef!;
+      // oxlint-disable-next-line quality/no-chained-type-assertions -- test double; vitest runs without a DOM
       titleRef.current = { focus: titleFocus } as unknown as HTMLElement;
       const inputFocus = vi.fn();
+      // oxlint-disable-next-line quality/no-chained-type-assertions -- test double; vitest runs without a DOM
       const input = { readOnly: true, focus: inputFocus } as unknown as HTMLInputElement;
       props.textInputProps?.onFocus?.({ currentTarget: input } as FocusEvent<HTMLInputElement>);
       expect(titleFocus).toHaveBeenCalledOnce();

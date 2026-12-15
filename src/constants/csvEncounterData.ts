@@ -2,12 +2,12 @@ import type { Encounter, Game } from "../types";
 
 export interface CsvEncounterData {
   readonly encounterRate: number;
-  readonly encounters: readonly Encounter[];
+  readonly encounters: ReadonlyArray<Encounter>;
   readonly waterEncounterRate: number;
-  readonly waterEncounters: readonly Encounter[];
+  readonly waterEncounters: ReadonlyArray<Encounter>;
 }
 
-function encounters(entries: readonly (readonly [number, number])[]): readonly Encounter[] {
+function encounters(entries: ReadonlyArray<readonly [number, number]>): ReadonlyArray<Encounter> {
   return entries.map(([dex, level]) => ({ dex, level }));
 }
 

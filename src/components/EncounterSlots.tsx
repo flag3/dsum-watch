@@ -98,7 +98,7 @@ function SlotGrid({
   encounters,
   language,
 }: {
-  readonly encounters: readonly Encounter[];
+  readonly encounters: ReadonlyArray<Encounter>;
   readonly language: Language;
 }) {
   return (

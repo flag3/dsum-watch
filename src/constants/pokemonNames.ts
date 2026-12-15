@@ -1,6 +1,6 @@
 import type { Language } from "../types";
 
-const JAPANESE_POKEMON_NAMES_BY_DEX: Readonly<Record<number, string>> = {
+const JAPANESE_POKEMON_NAMES_BY_DEX = {
   1: "フシギダネ",
   2: "フシギソウ",
   3: "フシギバナ",
@@ -152,9 +152,9 @@ const JAPANESE_POKEMON_NAMES_BY_DEX: Readonly<Record<number, string>> = {
   149: "カイリュー",
   150: "ミュウツー",
   151: "ミュウ",
-};
+} satisfies Readonly<Record<number, string>>;
 
-const ENGLISH_POKEMON_NAMES_BY_DEX: Readonly<Record<number, string>> = {
+const ENGLISH_POKEMON_NAMES_BY_DEX = {
   1: "Bulbasaur",
   2: "Ivysaur",
   3: "Venusaur",
@@ -306,9 +306,10 @@ const ENGLISH_POKEMON_NAMES_BY_DEX: Readonly<Record<number, string>> = {
   149: "Dragonite",
   150: "Mewtwo",
   151: "Mew",
-};
+} satisfies Readonly<Record<number, string>>;
 
 export function getPokemonName(dex: number, language: Language, fallback: string): string {
-  const names = language === "en" ? ENGLISH_POKEMON_NAMES_BY_DEX : JAPANESE_POKEMON_NAMES_BY_DEX;
+  const names: Readonly<Record<number, string>> =
+    language === "en" ? ENGLISH_POKEMON_NAMES_BY_DEX : JAPANESE_POKEMON_NAMES_BY_DEX;
   return names[dex] ?? fallback;
 }

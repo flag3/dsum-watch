@@ -14,9 +14,9 @@ export interface Encounter {
 export interface RouteData {
   readonly id: string;
   readonly encounterRate: Readonly<Record<Game, number>>;
-  readonly encounters: Readonly<Record<Game, readonly Encounter[]>>;
+  readonly encounters: Readonly<Record<Game, ReadonlyArray<Encounter>>>;
   readonly waterEncounterRate: Readonly<Record<Game, number>>;
-  readonly waterEncounters: Readonly<Record<Game, readonly Encounter[]>>;
+  readonly waterEncounters: Readonly<Record<Game, ReadonlyArray<Encounter>>>;
 }
 
 export interface SelectionConfig {

@@ -7,10 +7,10 @@ import type { Game, Language } from "../types";
 
 export { getPokemonName } from "../constants/pokemonNames";
 
-export const SUPPORTED_LANGUAGES: readonly {
+export const SUPPORTED_LANGUAGES: ReadonlyArray<{
   readonly id: Language;
   readonly name: string;
-}[] = [
+}> = [
   { id: "en", name: "English" },
   { id: "ja", name: "日本語" },
 ];
@@ -76,7 +76,7 @@ const GAME_NAMES: Record<Language, Readonly<Record<Game, string>>> = {
   },
 };
 
-const SELECTABLE_GAMES: Record<Language, readonly Game[]> = {
+const SELECTABLE_GAMES: Record<Language, ReadonlyArray<Game>> = {
   ja: ["RED", "GREEN", "BLUE", "YELLOW"],
   en: ["RED", "BLUE", "YELLOW"],
 };
@@ -89,7 +89,7 @@ export function normalizeLanguage(language: string): Language {
   return language === "ja" ? "ja" : "en";
 }
 
-export function getBrowserLanguage(languages: readonly string[]): Language {
+export function getBrowserLanguage(languages: ReadonlyArray<string>): Language {
   const primaryLanguage = languages[0]?.toLowerCase() ?? "";
   return primaryLanguage === "ja" || primaryLanguage.startsWith("ja-") ? "ja" : "en";
 }
@@ -107,7 +107,7 @@ export function getGameName(game: Game, language: Language): string {
   return GAME_NAMES[language][game];
 }
 
-export function getSelectableGames(language: Language): readonly Game[] {
+export function getSelectableGames(language: Language): ReadonlyArray<Game> {
   return SELECTABLE_GAMES[language];
 }
 
