@@ -1,20 +1,23 @@
 import { Heading, Link, Stack, Text } from "@primer/react";
 import { useEffect, useState } from "react";
 
-import { GAME_ACCENTS } from "../constants/gameAccents";
-import { getRouteData, getRouteEncounterState } from "../constants/localRoutes";
-import { useDSumWatches } from "../hooks/useDSumWatches";
+import { GAME_ACCENTS } from "../game/accents";
+import { getRouteData, getRouteEncounterState } from "../route/localRoutes";
+import { useDSumWatches } from "../watch/useDSumWatches";
 import {
   getInitialLanguage,
   getLocalizedDataGame,
   getRouteName,
   getTranslation,
 } from "../i18n/i18n";
-import type { EncounterMode, Game, Language, SelectionConfig } from "../types";
-import { resolveEncounterMode } from "../utils/encounterMode";
-import { DSumWatchPair } from "./DSumWatchPair";
-import { EncounterSlots } from "./EncounterSlots";
-import { SettingsPanel } from "./SettingsPanel";
+import type { EncounterMode } from "../encounter/types";
+import type { Game } from "../game/types";
+import type { Language } from "../i18n/types";
+import type { SelectionConfig } from "../settings/types";
+import { resolveEncounterMode } from "../encounter/encounterMode";
+import { DSumWatchPair } from "../watch/DSumWatchPair";
+import { EncounterSlots } from "../encounter/EncounterSlots";
+import { SettingsPanel } from "../settings/SettingsPanel";
 
 const DEFAULT_SELECTION: SelectionConfig = { game: "RED", routeId: "ROUTE_1" };
 

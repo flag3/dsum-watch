@@ -6,7 +6,7 @@ import {
   getWatchCycleLabel,
   toggleWatchState,
 } from "./dsumClock";
-import type { WatchConfig } from "../types";
+import type { WatchConfig } from "./types";
 
 const config: WatchConfig = { cycleSec: 6.2, label: "6.2" };
 const slowConfig: WatchConfig = { cycleSec: 6.5, label: "6.5" };

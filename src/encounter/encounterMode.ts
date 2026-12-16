@@ -1,4 +1,4 @@
-import type { EncounterMode } from "../types";
+import type { EncounterMode } from "./types";
 
 export function resolveEncounterMode(
   preferredMode: EncounterMode,

@@ -1,4 +1,4 @@
-import type { Language } from "../types";
+import type { Language } from "../i18n/types";
 
 const JAPANESE_POKEMON_NAMES_BY_DEX = {
   1: "フシギダネ",

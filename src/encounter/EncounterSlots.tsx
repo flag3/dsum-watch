@@ -1,9 +1,12 @@
 import { Heading, SegmentedControl, Stack, Text } from "@primer/react";
 import { Blankslate, Card } from "@primer/react/experimental";
 
-import { getRouteEncounterState } from "../constants/localRoutes";
+import { getRouteEncounterState } from "../route/localRoutes";
 import { formatEncounterRate, formatLevel, getPokemonName, getTranslation } from "../i18n/i18n";
-import type { Encounter, EncounterMode, Game, Language, RouteData } from "../types";
+import type { Encounter, EncounterMode } from "./types";
+import type { Game } from "../game/types";
+import type { Language } from "../i18n/types";
+import type { RouteData } from "../route/types";
 
 interface EncounterSlotsProps {
   readonly game: Game;

@@ -8,8 +8,10 @@ import {
   normalizeLanguage,
   SUPPORTED_LANGUAGES,
 } from "../i18n/i18n";
-import type { Game, Language, SelectionConfig } from "../types";
-import { RouteSelect } from "./RouteSelect";
+import type { Game } from "../game/types";
+import type { Language } from "../i18n/types";
+import type { SelectionConfig } from "./types";
+import { RouteSelect } from "../route/RouteSelect";
 
 interface SettingsPanelProps {
   readonly language: Language;

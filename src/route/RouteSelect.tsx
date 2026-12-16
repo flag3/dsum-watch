@@ -1,9 +1,9 @@
 import { ActionMenu, FormControl, SelectPanel } from "@primer/react";
 import { useRef, useState } from "react";
 
-import { ROUTES } from "../constants/localRoutes";
+import { ROUTES } from "./localRoutes";
 import { getRouteName, getTranslation } from "../i18n/i18n";
-import type { Language } from "../types";
+import type { Language } from "../i18n/types";
 
 interface RouteSelectProps {
   readonly language: Language;

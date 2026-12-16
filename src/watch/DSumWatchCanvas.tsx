@@ -1,7 +1,9 @@
 import { useEffect, useRef } from "react";
 import { formatSeconds } from "../i18n/i18n";
-import { drawDSumWatch, getWatchCycleLabel } from "../utils/dsumClock";
-import type { Game, Language, WatchConfig, WatchPalette, WatchState } from "../types";
+import { drawDSumWatch, getWatchCycleLabel } from "./dsumClock";
+import type { Game } from "../game/types";
+import type { Language } from "../i18n/types";
+import type { WatchConfig, WatchPalette, WatchState } from "./types";
 
 interface DSumWatchCanvasProps {
   readonly config: WatchConfig;

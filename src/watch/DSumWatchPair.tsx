@@ -1,9 +1,11 @@
 import { Button, Label, Stack } from "@primer/react";
 import { Card, KeybindingHint } from "@primer/react/experimental";
 
-import { WATCH_CONFIGS } from "../constants/dsum";
+import { WATCH_CONFIGS } from "./dsum";
 import { getTranslation } from "../i18n/i18n";
-import type { Game, Language, WatchPalette, WatchState } from "../types";
+import type { Game } from "../game/types";
+import type { Language } from "../i18n/types";
+import type { WatchPalette, WatchState } from "./types";
 import { DSumWatchCanvas } from "./DSumWatchCanvas";
 
 function SpaceHint() {

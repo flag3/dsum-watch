@@ -1,5 +1,6 @@
-import { BATTLE_TIMEOUT_MS, DSUM_AREAS } from "../constants/dsum";
-import type { DrawWatchInput, Game, RingAngles, WatchConfig, WatchState } from "../types";
+import { BATTLE_TIMEOUT_MS, DSUM_AREAS } from "./dsum";
+import type { DrawWatchInput, RingAngles, WatchConfig, WatchState } from "./types";
+import type { Game } from "../game/types";
 
 const FULL_TURN = Math.PI * 2;
 const START_ANGLE = -Math.PI / 2;

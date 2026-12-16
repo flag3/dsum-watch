@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useState } from "react";
-import { BATTLE_TIMEOUT_MS } from "../constants/dsum";
-import { applyBattleTimeout, createInitialWatchState, toggleWatchState } from "../utils/dsumClock";
-import type { WatchState } from "../types";
+import { BATTLE_TIMEOUT_MS } from "./dsum";
+import { applyBattleTimeout, createInitialWatchState, toggleWatchState } from "./dsumClock";
+import type { WatchState } from "./types";
 
 export function useDSumWatches() {
   const [state, setState] = useState<WatchState>(() => createInitialWatchState(Date.now()));

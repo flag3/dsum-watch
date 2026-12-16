@@ -1,5 +1,5 @@
 import "./App.css";
-import { DSumApp } from "./components/DSumApp";
+import { DSumApp } from "./DSumApp";
 
 function App() {
   return <DSumApp />;

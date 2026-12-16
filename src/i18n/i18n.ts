@@ -2,10 +2,11 @@ import {
   ENGLISH_ROUTE_NAMES_BY_ID,
   JAPANESE_ROUTE_NAMES_BY_ID,
   type RouteId,
-} from "../constants/routeCatalog";
-import type { Game, Language } from "../types";
+} from "../route/routeCatalog";
+import type { Game } from "../game/types";
+import type { Language } from "./types";
 
-export { getPokemonName } from "../constants/pokemonNames";
+export { getPokemonName } from "../encounter/pokemonNames";
 
 export const SUPPORTED_LANGUAGES: ReadonlyArray<{
   readonly id: Language;

@@ -1,7 +1,8 @@
 import { CSV_ENCOUNTER_DATA, type CsvEncounterData } from "./csvEncounterData";
 import { ROUTE_ORDER } from "./routeCatalog";
 import type { RouteId } from "./routeCatalog";
-import type { Game, RouteData } from "../types";
+import type { Game } from "../game/types";
+import type { RouteData } from "./types";
 
 const GAMES = ["RED", "GREEN", "BLUE", "YELLOW"] as const;
 

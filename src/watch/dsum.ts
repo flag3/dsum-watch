@@ -1,4 +1,4 @@
-import type { DSumArea, WatchConfig } from "../types";
+import type { DSumArea, WatchConfig } from "./types";
 
 const AREA_FRAMES = [51, 51, 39, 25, 25, 25, 13, 13, 11, 3] as const;
 

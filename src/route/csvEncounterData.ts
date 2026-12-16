@@ -1,4 +1,5 @@
-import type { Encounter, Game } from "../types";
+import type { Encounter } from "../encounter/types";
+import type { Game } from "../game/types";
 
 export interface CsvEncounterData {
   readonly encounterRate: number;

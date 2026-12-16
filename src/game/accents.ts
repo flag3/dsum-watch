@@ -1,4 +1,5 @@
-import type { Game, WatchPalette } from "../types";
+import type { Game } from "./types";
+import type { WatchPalette } from "../watch/types";
 
 export const GAME_ACCENTS: Readonly<Record<Game, WatchPalette>> = {
   RED: {
