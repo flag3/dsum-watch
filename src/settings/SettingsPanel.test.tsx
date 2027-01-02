@@ -99,6 +99,27 @@ it("starts touch browsing at the title and keeps search focus for mouse and keyb
   vi.unstubAllGlobals();
 });
 
+it("releases focus after a map is picked but not when the panel is dismissed", () => {
+  const blur = vi.fn();
+  vi.stubGlobal("window", { requestAnimationFrame: (callback: () => void) => callback() });
+  vi.stubGlobal("document", { activeElement: { blur } });
+  renderToStaticMarkup(
+    <SettingsPanel
+      language="ja"
+      selection={{ game: "RED", routeId: "ROUTE_1" }}
+      onGameChange={vi.fn()}
+      onLanguageChange={vi.fn()}
+      onRouteChange={vi.fn()}
+    />,
+  );
+  const { onOpenChange } = panel.props!;
+  onOpenChange(false, "escape");
+  expect(blur).not.toHaveBeenCalled();
+  onOpenChange(false, "selection");
+  expect(blur).toHaveBeenCalledOnce();
+  vi.unstubAllGlobals();
+});
+
 it("filters localized maps while preserving the selection and reporting map changes", () => {
   const onRouteChange = vi.fn();
   for (const [language, filter, text] of [

@@ -21,6 +21,13 @@ interface SettingsPanelProps {
   readonly onRouteChange: (routeId: string) => void;
 }
 
+// Release focus after a pointer pick so Space reaches the watch; keyboard users keep their place.
+function releasePointerFocus(select: HTMLSelectElement) {
+  if (!select.matches(":focus-visible")) {
+    select.blur();
+  }
+}
+
 export function SettingsPanel({
   language,
   selection,
@@ -40,7 +47,10 @@ export function SettingsPanel({
           <FormControl.Label>{getTranslation(language, "settings.game")}</FormControl.Label>
           <Select
             block
-            onChange={(event) => onGameChange(event.target.value as Game)}
+            onChange={(event) => {
+              onGameChange(event.target.value as Game);
+              releasePointerFocus(event.target);
+            }}
             value={selection.game}
           >
             {getSelectableGames(language).map((game) => (
@@ -61,7 +71,10 @@ export function SettingsPanel({
           <FormControl.Label>{getTranslation(language, "settings.language")}</FormControl.Label>
           <Select
             block
-            onChange={(event) => onLanguageChange(normalizeLanguage(event.target.value))}
+            onChange={(event) => {
+              onLanguageChange(normalizeLanguage(event.target.value));
+              releasePointerFocus(event.target);
+            }}
             value={language}
           >
             {SUPPORTED_LANGUAGES.map((supportedLanguage) => (

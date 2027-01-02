@@ -40,6 +40,12 @@ export function RouteSelect({ language, routeId, onRouteChange }: RouteSelectPro
             );
             setSearchActivated(false);
           }
+          if (!open && gesture === "selection") {
+            // Primer refocuses the map button on close; release it so Space reaches the watch.
+            window.requestAnimationFrame(() => {
+              (document.activeElement as HTMLElement | null)?.blur();
+            });
+          }
           setRoutePanelOpen(open);
           setRouteFilter("");
         }}
