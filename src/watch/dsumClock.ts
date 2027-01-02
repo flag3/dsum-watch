@@ -1,4 +1,10 @@
-import { BATTLE_CYCLE_SEC, BATTLE_TIMEOUT_MS, DSUM_AREAS, FIELD_CYCLE_SEC } from "./dsum";
+import {
+  BATTLE_CYCLE_SEC,
+  BATTLE_TIMEOUT_MS,
+  DSUM_AREAS,
+  FIELD_CYCLE_SEC,
+  YELLOW_HEAD_START_SEC,
+} from "./dsum";
 import type { DrawWatchInput, RingAngles, WatchPhase, WatchState } from "./types";
 import type { Game } from "../game/types";
 
@@ -54,6 +60,10 @@ export function getCycleSec(game: Game, phase: WatchPhase): number {
   return phase === "battle" || game === "YELLOW" ? BATTLE_CYCLE_SEC : FIELD_CYCLE_SEC;
 }
 
+function getHeadStartMs(game: Game): number {
+  return game === "YELLOW" ? YELLOW_HEAD_START_SEC * 1000 : 0;
+}
+
 function getOverworldDirection(game: Game): 1 | -1 {
   return game === "YELLOW" ? 1 : -1;
 }
@@ -62,13 +72,14 @@ export function getRingAngles(state: WatchState, now: number, game: Game = "RED"
   const { battleMs, totalMs, afterBattleMs } = getElapsedTimes(state, now);
   const battleCycleMs = getCycleSec(game, "battle") * 1000;
   const overworldCycleMs = getCycleSec(game, "afterBattle") * 1000;
-  const battleAngle = (battleMs * FULL_TURN) / battleCycleMs;
+  const headStartMs = getHeadStartMs(game);
+  const battleAngle = ((battleMs + headStartMs) * FULL_TURN) / battleCycleMs;
   const overworldAngle =
     (afterBattleMs * FULL_TURN * getOverworldDirection(game)) / overworldCycleMs;
 
   if (state.phase === "battle") {
     return {
-      inner: START_ANGLE + (totalMs * FULL_TURN) / battleCycleMs,
+      inner: START_ANGLE + ((totalMs + headStartMs) * FULL_TURN) / battleCycleMs,
       outer: null,
     };
   }

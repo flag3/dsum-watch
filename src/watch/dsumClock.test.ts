@@ -85,12 +85,23 @@ describe("dsumClock", () => {
     expect(getRingAngles(field, 6450 + 3175, "RED").outer).toBeCloseTo(-Math.PI / 2);
   });
 
-  it("uses the 12.9 second cycle for both field and battle in Pikachu version", () => {
+  it("uses the 12.9 second cycle with a 1.1 second head start in Pikachu version", () => {
     const battle = toggleWatchState(createInitialWatchState(0), 0);
-    const field = createInitialWatchState(0);
+    const field = toggleWatchState(battle, 3000);
 
-    expect(getRingAngles(battle, 6450, "YELLOW").inner).toBeCloseTo(Math.PI / 2);
-    expect(getRingAngles(field, 6450, "YELLOW").outer).toBeCloseTo(Math.PI / 2);
+    expect(getRingAngles(battle, 6450 - 1100, "YELLOW").inner).toBeCloseTo(Math.PI / 2);
+    expect(getRingAngles(field, 3000, "YELLOW").inner).toBeCloseTo(
+      -Math.PI / 2 + (2 * Math.PI * (3000 + 1100)) / 12_900,
+    );
+    expect(getRingAngles(field, 6450 - 1100, "YELLOW").outer).toBeCloseTo(Math.PI / 2);
+  });
+
+  it("gives no head start in the other versions", () => {
+    const battle = toggleWatchState(createInitialWatchState(0), 0);
+
+    for (const game of ["RED", "GREEN", "BLUE"] as const) {
+      expect(getRingAngles(battle, 0, game).inner).toBeCloseTo(-Math.PI / 2);
+    }
   });
 
   it("returns the cycle for the current phase and version", () => {
