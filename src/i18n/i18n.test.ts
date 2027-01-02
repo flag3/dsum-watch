@@ -2,7 +2,6 @@ import { describe, expect, it } from "vitest";
 import {
   formatEncounterRate,
   formatLevel,
-  formatSeconds,
   getGameName,
   getLocalizedDataGame,
   getPokemonName,
@@ -23,7 +22,6 @@ describe("i18n", () => {
     expect(getRouteName("ROUTE_1", "en")).toBe("Route 1");
     expect(getPokemonName(16, "en", "ポッポ")).toBe("Pidgey");
     expect(formatLevel(3, "en")).toBe("Lv. 3");
-    expect(formatSeconds("6.2", "en")).toBe("6.2 sec");
   });
 
   it("keeps Japanese as the default localized copy", () => {
@@ -32,7 +30,6 @@ describe("i18n", () => {
     expect(getRouteName("ROUTE_1", "ja")).toBe("1ばんどうろ");
     expect(getPokemonName(16, "ja", "Pidgey")).toBe("ポッポ");
     expect(formatLevel(3, "ja")).toBe("Lv 3");
-    expect(formatSeconds("6.2", "ja")).toBe("6.2秒");
   });
 
   it("formats the encounter rate as a fraction of 256 with a percentage", () => {

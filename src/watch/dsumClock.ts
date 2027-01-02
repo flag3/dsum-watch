@@ -99,7 +99,7 @@ export function drawDSumWatch({ canvas, game, palette, state, now }: DrawWatchIn
 
   drawFace(context, size, labelRadius);
   drawSeparators(context);
-  drawCenter(context, getCycleSec(game, state.phase).toFixed(1), palette, state);
+  drawCenter(context, palette, state);
 
   if (angles.outer !== null) {
     drawNumberRing(context, angles.outer, 92.5, {
@@ -172,7 +172,6 @@ function drawSeparators(context: CanvasRenderingContext2D): void {
 
 function drawCenter(
   context: CanvasRenderingContext2D,
-  label: string,
   palette: DrawWatchInput["palette"],
   state: WatchState,
 ): void {
@@ -189,14 +188,6 @@ function drawCenter(
   context.arc(0, 0, 24, 0, FULL_TURN, true);
   context.stroke();
   context.fill();
-
-  context.font = "20px sans-serif";
-  context.textAlign = "center";
-  context.textBaseline = "middle";
-  context.fillStyle = "rgb(0, 0, 0)";
-  context.shadowBlur = 5;
-  context.shadowColor = "#fff";
-  context.fillText(label, 0, 0);
   context.restore();
 }
 

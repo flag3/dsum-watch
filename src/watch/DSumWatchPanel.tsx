@@ -39,7 +39,7 @@ export function DSumWatchPanel({ game, language, state, onToggle, palette }: DSu
             {getTranslation(language, isBattle ? "watch.toggleToField" : "watch.toggleToBattle")}
           </Button>
         </Stack>
-        <DSumWatchCanvas game={game} language={language} palette={palette} state={state} />
+        <DSumWatchCanvas game={game} palette={palette} state={state} />
       </Stack>
     </Card>
   );

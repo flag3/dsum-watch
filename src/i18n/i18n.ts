@@ -129,7 +129,3 @@ export function formatLevel(level: number, language: Language): string {
 export function formatEncounterRate(rate: number): string {
   return `${rate}/256 (${((rate / 256) * 100).toFixed(1)}%)`;
 }
-
-export function formatSeconds(label: string, language: Language): string {
-  return language === "en" ? `${label} sec` : `${label}秒`;
-}

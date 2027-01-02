@@ -64,39 +64,39 @@ describe("dsumClock", () => {
     expect(yellowOuter).toBeGreaterThan(redOuter);
   });
 
-  it("turns the field ring backwards once every 6.2 seconds", () => {
+  it("turns the field ring backwards once every 6.35 seconds", () => {
     const field = createInitialWatchState(0);
 
     expect(getRingAngles(field, 0, "RED").outer).toBeCloseTo(-Math.PI / 2);
-    expect(getRingAngles(field, 6200, "RED").outer).toBeCloseTo(-Math.PI / 2 - 2 * Math.PI);
+    expect(getRingAngles(field, 6350, "RED").outer).toBeCloseTo(-Math.PI / 2 - 2 * Math.PI);
   });
 
-  it("turns the battle ring forwards once every 13 seconds", () => {
+  it("turns the battle ring forwards once every 12.9 seconds", () => {
     const battle = toggleWatchState(createInitialWatchState(0), 0);
 
-    expect(getRingAngles(battle, 13_000, "RED").inner).toBeCloseTo(-Math.PI / 2 + 2 * Math.PI);
+    expect(getRingAngles(battle, 12_900, "RED").inner).toBeCloseTo(-Math.PI / 2 + 2 * Math.PI);
   });
 
   it("keeps the battle rotation after returning to the field", () => {
     const battle = toggleWatchState(createInitialWatchState(0), 0);
-    const field = toggleWatchState(battle, 6500);
+    const field = toggleWatchState(battle, 6450);
 
-    expect(getRingAngles(field, 6500, "RED").inner).toBeCloseTo(Math.PI / 2);
-    expect(getRingAngles(field, 6500 + 3100, "RED").outer).toBeCloseTo(-Math.PI / 2);
+    expect(getRingAngles(field, 6450, "RED").inner).toBeCloseTo(Math.PI / 2);
+    expect(getRingAngles(field, 6450 + 3175, "RED").outer).toBeCloseTo(-Math.PI / 2);
   });
 
-  it("uses the 13 second cycle for both field and battle in Pikachu version", () => {
+  it("uses the 12.9 second cycle for both field and battle in Pikachu version", () => {
     const battle = toggleWatchState(createInitialWatchState(0), 0);
     const field = createInitialWatchState(0);
 
-    expect(getRingAngles(battle, 6500, "YELLOW").inner).toBeCloseTo(Math.PI / 2);
-    expect(getRingAngles(field, 6500, "YELLOW").outer).toBeCloseTo(Math.PI / 2);
+    expect(getRingAngles(battle, 6450, "YELLOW").inner).toBeCloseTo(Math.PI / 2);
+    expect(getRingAngles(field, 6450, "YELLOW").outer).toBeCloseTo(Math.PI / 2);
   });
 
   it("returns the cycle for the current phase and version", () => {
-    expect(getCycleSec("RED", "afterBattle")).toBe(6.2);
-    expect(getCycleSec("RED", "battle")).toBe(13);
-    expect(getCycleSec("YELLOW", "afterBattle")).toBe(13);
-    expect(getCycleSec("YELLOW", "battle")).toBe(13);
+    expect(getCycleSec("RED", "afterBattle")).toBe(6.35);
+    expect(getCycleSec("RED", "battle")).toBe(12.9);
+    expect(getCycleSec("YELLOW", "afterBattle")).toBe(12.9);
+    expect(getCycleSec("YELLOW", "battle")).toBe(12.9);
   });
 });
