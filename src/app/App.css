@@ -83,6 +83,11 @@
   padding: var(--base-size-16);
 }
 
+/* Primer's Card lifts nested selects to z-index 1, which hides their own arrow */
+.settings-panel select + svg {
+  z-index: 1;
+}
+
 .watch-panel {
   box-shadow: var(--shadow-resting-medium);
 }
@@ -104,6 +109,6 @@
 
 @media (min-width: 48rem) {
   .settings-panel {
-    grid-template-columns: minmax(120px, 180px) minmax(280px, 640px) minmax(120px, 180px);
+    grid-template-columns: minmax(120px, 180px) minmax(280px, 1fr) minmax(120px, 180px);
   }
 }
