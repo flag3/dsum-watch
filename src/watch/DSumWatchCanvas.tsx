@@ -1,21 +1,20 @@
 import { useEffect, useRef } from "react";
 import { formatSeconds } from "../i18n/i18n";
-import { drawDSumWatch, getWatchCycleLabel } from "./dsumClock";
+import { drawDSumWatch, getCycleSec } from "./dsumClock";
 import type { Game } from "../game/types";
 import type { Language } from "../i18n/types";
-import type { WatchConfig, WatchPalette, WatchState } from "./types";
+import type { WatchPalette, WatchState } from "./types";
 
 interface DSumWatchCanvasProps {
-  readonly config: WatchConfig;
   readonly game: Game;
   readonly language: Language;
   readonly palette: WatchPalette;
   readonly state: WatchState;
 }
 
-export function DSumWatchCanvas({ config, game, language, palette, state }: DSumWatchCanvasProps) {
+export function DSumWatchCanvas({ game, language, palette, state }: DSumWatchCanvasProps) {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
-  const label = getWatchCycleLabel(config, game);
+  const label = getCycleSec(game, state.phase).toFixed(1);
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -28,7 +27,6 @@ export function DSumWatchCanvas({ config, game, language, palette, state }: DSum
     const tick = () => {
       drawDSumWatch({
         canvas,
-        config,
         game,
         palette,
         state,
@@ -40,7 +38,7 @@ export function DSumWatchCanvas({ config, game, language, palette, state }: DSum
     tick();
 
     return () => window.cancelAnimationFrame(frameId);
-  }, [config, game, palette, state]);
+  }, [game, palette, state]);
 
   return (
     <canvas

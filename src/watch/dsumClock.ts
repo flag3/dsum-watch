@@ -1,5 +1,5 @@
-import { BATTLE_TIMEOUT_MS, DSUM_AREAS } from "./dsum";
-import type { DrawWatchInput, RingAngles, WatchConfig, WatchState } from "./types";
+import { BATTLE_CYCLE_SEC, BATTLE_TIMEOUT_MS, DSUM_AREAS, FIELD_CYCLE_SEC } from "./dsum";
+import type { DrawWatchInput, RingAngles, WatchPhase, WatchState } from "./types";
 import type { Game } from "../game/types";
 
 const FULL_TURN = Math.PI * 2;
@@ -50,28 +50,18 @@ function getElapsedTimes(state: WatchState, now: number) {
   };
 }
 
-export function getWatchCycleLabel(config: WatchConfig, game: Game): string {
-  return game === "YELLOW" ? (config.cycleSec * 2).toFixed(1) : config.label;
+export function getCycleSec(game: Game, phase: WatchPhase): number {
+  return phase === "battle" || game === "YELLOW" ? BATTLE_CYCLE_SEC : FIELD_CYCLE_SEC;
 }
 
 function getOverworldDirection(game: Game): 1 | -1 {
   return game === "YELLOW" ? 1 : -1;
 }
 
-function getOverworldCycleMultiplier(game: Game): 1 | 2 {
-  return game === "YELLOW" ? 2 : 1;
-}
-
-export function getRingAngles(
-  config: WatchConfig,
-  state: WatchState,
-  now: number,
-  game: Game = "RED",
-): RingAngles {
+export function getRingAngles(state: WatchState, now: number, game: Game = "RED"): RingAngles {
   const { battleMs, totalMs, afterBattleMs } = getElapsedTimes(state, now);
-  const cycleMs = config.cycleSec * 1000;
-  const battleCycleMs = cycleMs * 2;
-  const overworldCycleMs = cycleMs * getOverworldCycleMultiplier(game);
+  const battleCycleMs = getCycleSec(game, "battle") * 1000;
+  const overworldCycleMs = getCycleSec(game, "afterBattle") * 1000;
   const battleAngle = (battleMs * FULL_TURN) / battleCycleMs;
   const overworldAngle =
     (afterBattleMs * FULL_TURN * getOverworldDirection(game)) / overworldCycleMs;
@@ -89,7 +79,7 @@ export function getRingAngles(
   };
 }
 
-export function drawDSumWatch({ canvas, config, game, palette, state, now }: DrawWatchInput): void {
+export function drawDSumWatch({ canvas, game, palette, state, now }: DrawWatchInput): void {
   const context = canvas.getContext("2d");
   if (!context) {
     return;
@@ -101,7 +91,7 @@ export function drawDSumWatch({ canvas, config, game, palette, state, now }: Dra
 
   const center = size / 2;
   const labelRadius = center * 0.85;
-  const angles = getRingAngles(config, state, now, game);
+  const angles = getRingAngles(state, now, game);
 
   context.clearRect(0, 0, size, size);
   context.save();
@@ -109,7 +99,7 @@ export function drawDSumWatch({ canvas, config, game, palette, state, now }: Dra
 
   drawFace(context, size, labelRadius);
   drawSeparators(context);
-  drawCenter(context, getWatchCycleLabel(config, game), palette, state);
+  drawCenter(context, getCycleSec(game, state.phase).toFixed(1), palette, state);
 
   if (angles.outer !== null) {
     drawNumberRing(context, angles.outer, 92.5, {

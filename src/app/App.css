@@ -13,10 +13,10 @@
   color: var(--fgColor-muted);
 }
 
-/* Two 300px canvases + gap + card padding + borders. */
+/* 300px canvas + card padding + borders. */
 .watch-grid {
   width: 100%;
-  max-width: calc(600px + var(--base-size-12) + 2 * var(--base-size-16) + 2px);
+  max-width: calc(300px + 2 * var(--base-size-16) + 2px);
   margin: 0 auto;
 }
 
@@ -83,15 +83,8 @@
   padding: var(--base-size-16);
 }
 
-.watch-pair {
+.watch-panel {
   box-shadow: var(--shadow-resting-medium);
-}
-
-.watch-canvas-row {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: var(--base-size-12);
-  align-items: center;
 }
 
 /* Render resolution is fixed at 300px in dsumClock.ts; never upscale past it */
@@ -106,12 +99,6 @@
 @media (pointer: coarse) {
   .space-hint {
     display: none;
-  }
-}
-
-@media (min-width: 34rem) {
-  .watch-canvas-row {
-    grid-template-columns: repeat(2, minmax(140px, 1fr));
   }
 }
 

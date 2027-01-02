@@ -15,7 +15,7 @@ import type { Game } from "../game/types";
 import type { Language } from "../i18n/types";
 import type { SelectionConfig } from "../settings/types";
 import { resolveEncounterMode } from "../encounter/encounterMode";
-import { DSumWatchPair } from "../watch/DSumWatchPair";
+import { DSumWatchPanel } from "../watch/DSumWatchPanel";
 import { EncounterSlots } from "../encounter/EncounterSlots";
 import { SettingsPanel } from "../settings/SettingsPanel";
 
@@ -79,7 +79,7 @@ export function DSumApp() {
       />
 
       <div className="watch-grid">
-        <DSumWatchPair
+        <DSumWatchPanel
           game={selection.game}
           language={language}
           onToggle={toggle}

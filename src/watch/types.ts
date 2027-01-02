@@ -8,11 +8,6 @@ export interface WatchState {
   readonly battleEndTime: number;
 }
 
-export interface WatchConfig {
-  readonly cycleSec: number;
-  readonly label: string;
-}
-
 export interface WatchPalette {
   readonly active: string;
   readonly activeFill: string;
@@ -27,7 +22,6 @@ export interface DSumArea {
 
 export interface DrawWatchInput {
   readonly canvas: HTMLCanvasElement;
-  readonly config: WatchConfig;
   readonly game: Game;
   readonly palette: WatchPalette;
   readonly state: WatchState;
