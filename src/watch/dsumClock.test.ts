@@ -2,14 +2,10 @@ import { describe, expect, it } from "vitest";
 import {
   applyBattleTimeout,
   createInitialWatchState,
+  getCycleSec,
   getRingAngles,
-  getWatchCycleLabel,
   toggleWatchState,
 } from "./dsumClock";
-import type { WatchConfig } from "./types";
-
-const config: WatchConfig = { cycleSec: 6.2, label: "6.2" };
-const slowConfig: WatchConfig = { cycleSec: 6.5, label: "6.5" };
 
 describe("dsumClock", () => {
   it("creates a field state", () => {
@@ -50,15 +46,15 @@ describe("dsumClock", () => {
     const battle = toggleWatchState(createInitialWatchState(0), 0);
     const afterBattle = toggleWatchState(battle, 1000);
 
-    expect(getRingAngles(config, battle, 1000).outer).toBeNull();
-    expect(getRingAngles(config, afterBattle, 2000).outer).toEqual(expect.any(Number));
+    expect(getRingAngles(battle, 1000).outer).toBeNull();
+    expect(getRingAngles(afterBattle, 2000).outer).toEqual(expect.any(Number));
   });
 
   it("reverses the field ring direction for Pikachu version", () => {
     const battle = toggleWatchState(createInitialWatchState(0), 0);
     const afterBattle = toggleWatchState(battle, 1000);
-    const redOuter = getRingAngles(config, afterBattle, 2000, "RED").outer;
-    const yellowOuter = getRingAngles(config, afterBattle, 2000, "YELLOW").outer;
+    const redOuter = getRingAngles(afterBattle, 2000, "RED").outer;
+    const yellowOuter = getRingAngles(afterBattle, 2000, "YELLOW").outer;
 
     expect(redOuter).toEqual(expect.any(Number));
     expect(yellowOuter).toEqual(expect.any(Number));
@@ -68,24 +64,39 @@ describe("dsumClock", () => {
     expect(yellowOuter).toBeGreaterThan(redOuter);
   });
 
-  it("uses double cycle timing for both field and battle in Pikachu version", () => {
-    const battle = toggleWatchState(createInitialWatchState(0), 0);
+  it("turns the field ring backwards once every 6.2 seconds", () => {
     const field = createInitialWatchState(0);
-    const now = config.cycleSec * 1000;
-    const battleAngle = getRingAngles(config, battle, now, "YELLOW").inner;
-    const fieldAngle = getRingAngles(config, field, now, "YELLOW").outer;
 
-    expect(fieldAngle).toEqual(expect.any(Number));
-    if (fieldAngle === null) {
-      throw new Error("Field ring should be visible outside battle.");
-    }
-    expect(battleAngle).toBeCloseTo(Math.PI / 2);
-    expect(fieldAngle).toBeCloseTo(Math.PI / 2);
+    expect(getRingAngles(field, 0, "RED").outer).toBeCloseTo(-Math.PI / 2);
+    expect(getRingAngles(field, 6200, "RED").outer).toBeCloseTo(-Math.PI / 2 - 2 * Math.PI);
   });
 
-  it("shows doubled cycle labels for Pikachu version", () => {
-    expect(getWatchCycleLabel(config, "RED")).toBe("6.2");
-    expect(getWatchCycleLabel(config, "YELLOW")).toBe("12.4");
-    expect(getWatchCycleLabel(slowConfig, "YELLOW")).toBe("13.0");
+  it("turns the battle ring forwards once every 13 seconds", () => {
+    const battle = toggleWatchState(createInitialWatchState(0), 0);
+
+    expect(getRingAngles(battle, 13_000, "RED").inner).toBeCloseTo(-Math.PI / 2 + 2 * Math.PI);
+  });
+
+  it("keeps the battle rotation after returning to the field", () => {
+    const battle = toggleWatchState(createInitialWatchState(0), 0);
+    const field = toggleWatchState(battle, 6500);
+
+    expect(getRingAngles(field, 6500, "RED").inner).toBeCloseTo(Math.PI / 2);
+    expect(getRingAngles(field, 6500 + 3100, "RED").outer).toBeCloseTo(-Math.PI / 2);
+  });
+
+  it("uses the 13 second cycle for both field and battle in Pikachu version", () => {
+    const battle = toggleWatchState(createInitialWatchState(0), 0);
+    const field = createInitialWatchState(0);
+
+    expect(getRingAngles(battle, 6500, "YELLOW").inner).toBeCloseTo(Math.PI / 2);
+    expect(getRingAngles(field, 6500, "YELLOW").outer).toBeCloseTo(Math.PI / 2);
+  });
+
+  it("returns the cycle for the current phase and version", () => {
+    expect(getCycleSec("RED", "afterBattle")).toBe(6.2);
+    expect(getCycleSec("RED", "battle")).toBe(13);
+    expect(getCycleSec("YELLOW", "afterBattle")).toBe(13);
+    expect(getCycleSec("YELLOW", "battle")).toBe(13);
   });
 });

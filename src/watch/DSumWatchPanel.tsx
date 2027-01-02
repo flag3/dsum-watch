@@ -1,7 +1,6 @@
 import { Button, Label, Stack } from "@primer/react";
 import { Card, KeybindingHint } from "@primer/react/experimental";
 
-import { WATCH_CONFIGS } from "./dsum";
 import { getTranslation } from "../i18n/i18n";
 import type { Game } from "../game/types";
 import type { Language } from "../i18n/types";
@@ -12,7 +11,7 @@ function SpaceHint() {
   return <KeybindingHint className="space-hint" keys="Space" format="full" size="small" />;
 }
 
-interface DSumWatchPairProps {
+interface DSumWatchPanelProps {
   readonly game: Game;
   readonly language: Language;
   readonly state: WatchState;
@@ -20,13 +19,13 @@ interface DSumWatchPairProps {
   readonly palette: WatchPalette;
 }
 
-export function DSumWatchPair({ game, language, state, onToggle, palette }: DSumWatchPairProps) {
+export function DSumWatchPanel({ game, language, state, onToggle, palette }: DSumWatchPanelProps) {
   const isBattle = state.phase === "battle";
 
   return (
     <Card
       as="section"
-      className="watch-pair"
+      className="watch-panel"
       aria-label="DSum Watch"
       borderRadius="medium"
       padding="none"
@@ -40,18 +39,7 @@ export function DSumWatchPair({ game, language, state, onToggle, palette }: DSum
             {getTranslation(language, isBattle ? "watch.toggleToField" : "watch.toggleToBattle")}
           </Button>
         </Stack>
-        <div className="watch-canvas-row">
-          {WATCH_CONFIGS.map((config) => (
-            <DSumWatchCanvas
-              config={config}
-              game={game}
-              key={config.label}
-              language={language}
-              palette={palette}
-              state={state}
-            />
-          ))}
-        </div>
+        <DSumWatchCanvas game={game} language={language} palette={palette} state={state} />
       </Stack>
     </Card>
   );
